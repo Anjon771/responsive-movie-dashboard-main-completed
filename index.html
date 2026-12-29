@@ -1,303 +1,59 @@
 <!DOCTYPE html>
-   <html lang="en">
-   <head>
-      <meta charset="UTF-8">
-      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<html lang="en">
+<head>
+<script>document.documentElement.classList.add("js")</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pelixs | Six films, one good seat</title>
+<meta name="description" content="A cinema page where the curtain opens, the countdown runs and the film starts as you scroll.">
+<link rel="icon" href="img/kite.webp">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap">
+  <a class="brand" href="#main">Pelixs</a>
+  <nav aria-label="Main"><a href="#make">The show</a><a href="#menu">Films</a><a href="#about">The house</a><a href="#find">Seats</a></nav>
+  <button id="open" type="button"></button>
+</div></header>
+<main id="main">
+<section class="hero" id="hero"><div class="stage">
+<h1><span><i>Six films,</i></span> <span><i>one seat</i></span></h1>
+  <div class="fan"><img src="img/orbit.webp" alt="" width="600" height="840"><img src="img/kite.webp" alt="" width="600" height="840"><img src="img/bus.webp" alt="Film posters: a night bus, a red kite and a planet" width="600" height="840"></div>
+  <div class="say"><p>A small cinema with big chairs. New films on Friday, old ones on Sunday.</p><a class="btn" href="#menu">See the films</a></div>
+</div></section>
 
-      <!--=============== REMIXICONS ===============-->
-      <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/remixicon/4.2.0/remixicon.min.css">
+<section class="make" id="make"><div class="pin"><div class="wrap two">
+  <div class="show" aria-hidden="true"><div class="house"><div class="screen"><img class="reel" src="img/orbit.webp" alt="" width="600" height="840"><svg id="count" viewBox="0 0 200 200"><rect x="-200" width="600" height="200" fill="#e9e1d0"/><path d="M-200 100H400M100 0V200" stroke="#2a0a12" stroke-width="2"/><circle cx="100" cy="100" r="80" fill="none" stroke="#2a0a12" stroke-width="4"/><circle id="sweep" cx="100" cy="100" r="35" fill="none" stroke="#2a0a1233" stroke-width="70"/><text id="num" x="100" y="132" text-anchor="middle" font-family="Head" font-size="88" fill="#2a0a12">3</text></svg><div id="roll"><b>The end</b><p>Drawings<br>Made for this page</p><p>Popcorn<br>Sweet and salty</p><p>Redesigned by<br>Anjon</p></div></div><i class="cur c1"></i><i class="cur c2"></i><i class="seats"></i></div></div>
+  <div><h2>The show</h2><ol id="steps">
+    <li><h3>The curtain</h3><p>Phones away. You know who you are.</p></li>
+    <li><h3>Three, two, one</h3><p>The best ten seconds of every film.</p></li>
+    <li><h3>The film</h3><p>It is dark, and nobody needs anything from you.</p></li>
+    <li><h3>The names</h3><p>Stay for them. Somebody drew every star.</p></li>
+  </ol></div>
+</div></div></section>
 
-      <!--=============== SWIPER CSS ===============-->
-      <link rel="stylesheet" href="assets/css/swiper-bundle.min.css">
+<section class="menu" id="menu"><div class="wrap"><h2 class="rise">Films</h2><div id="filter" role="group" aria-label="Filter"></div><ul id="list"></ul></div></section>
 
-      <!--=============== CSS ===============-->
-      <link rel="stylesheet" href="assets/css/styles.css">
-
-      <title>Responsive movie dashboard - Bedimcode</title>
-   </head>
-   <body>
-      <img src="assets/img/banner.png" alt="image" class="bg__image">
-      <div class="bg__blur"></div>
-
-      <!--==================== HEADER ====================-->
-      <header class="header" id="header">
-         <div class="header__content">
-            <a href="#" class="header__logo">PELIXS</a>
-   
-            <div class="header__actions">
-               <i class="ri-notification-2-line"></i>
-               <i class="ri-account-circle-line"></i>
-   
-               <div class="header__menu" id="header-menu">
-                  <i class="ri-menu-line"></i>
-               </div>
-            </div>
-         </div>
-
-         <form action="" class="header__search">
-            <i class="ri-search-line"></i>
-            <input type="search" placeholder="Search movies" class="header__input">
-         </form>
-      </header>
-
-      <!--==================== NAV ====================-->
-      <nav class="nav" id="nav">
-         <div class="nav__menu">
-            <a href="#" class="nav__logo">PELIXS</a>
-
-            <ul class="nav__list">
-               <li class="nav__item">
-                  <a href="#" class="nav__link">
-                     <i class="ri-home-5-line"></i> <span>Home</span>
-                  </a>
-               </li>
-
-               <li class="nav__item">
-                  <a href="#" class="nav__link">
-                     <i class="ri-movie-line"></i> <span>Movies</span>
-                  </a>
-               </li>
-
-               <li class="nav__item">
-                  <a href="#" class="nav__link">
-                     <i class="ri-film-line"></i> <span>Series</span>
-                  </a>
-               </li>
-
-               <li class="nav__item">
-                  <a href="#" class="nav__link">
-                     <i class="ri-heart-3-line"></i> <span>Favorites</span>
-                  </a>
-               </li>
-            </ul>
-
-            <div>
-               <h3 class="nav__title">Account</h3>
-               
-               <ul class="nav__list">
-                  <li class="nav__item">
-                     <a href="#" class="nav__link">
-                        <i class="ri-account-circle-line"></i> <span>Profile</span>
-                     </a>
-                  </li>
-   
-                  <li class="nav__item">
-                     <a href="#" class="nav__link">
-                        <i class="ri-account-circle-fill"></i> <span>Profile 2</span>
-                     </a>
-                  </li>
-               </ul>
-            </div>
-         </div>
-
-         <a href="#" class="nav__link">
-            <i class="ri-logout-box-line"></i> <span>Log Out</span>
-         </a>
-
-         <div class="nav__close" id="nav-close">
-            <i class="ri-close-line"></i>
-         </div>
-      </nav>
-
-      <!--==================== DASHBOARD ====================-->
-      <main class="main">
-         <!--==================== BANNER ====================-->
-         <section class="banner">
-            <article class="banner__card">
-               <a href="#" class="banner__link">
-                  <img src="assets/img/banner.png" alt="image" class="banner__img">
-                  <div class="banner__shadow"></div>
-   
-                  <div class="banner__data">
-                     <h2 class="banner__title">Avengers</h2>
-                     <span class="banner__category">Action</span>
-                  </div>
-               </a>
-            </article>
-         </section>
-
-         <!--==================== MOVIES ====================-->
-         <section class="movie">
-            <h3 class="card__title">Movies</h3>
-
-            <div class="movie__swiper swiper">
-               <div class="swiper-wrapper">
-                  <article class="card__article swiper-slide">
-                     <a href="#" class="card__link">
-                        <img src="assets/img/movie-1.png" alt="image" class="card__img">
-                        <div class="card__shadow"></div>
-   
-                        <div class="card__data">
-                           <h3 class="card__name">Avengers</h3>
-                           <span class="card__category">Action</span>
-                        </div>
-   
-                        <i class="ri-heart-3-line card__like"></i>
-                     </a>
-                  </article>
-
-                  <article class="card__article swiper-slide">
-                     <a href="#" class="card__link">
-                        <img src="assets/img/movie-2.png" alt="image" class="card__img">
-                        <div class="card__shadow"></div>
-   
-                        <div class="card__data">
-                           <h3 class="card__name">Interstellar</h3>
-                           <span class="card__category">Science/Fiction</span>
-                        </div>
-   
-                        <i class="ri-heart-3-line card__like"></i>
-                     </a>
-                  </article>
-
-                  <article class="card__article swiper-slide">
-                     <a href="#" class="card__link">
-                        <img src="assets/img/movie-3.png" alt="image" class="card__img">
-                        <div class="card__shadow"></div>
-   
-                        <div class="card__data">
-                           <h3 class="card__name">The Lord of the Rings</h3>
-                           <span class="card__category">Science/Fiction</span>
-                        </div>
-   
-                        <i class="ri-heart-3-line card__like"></i>
-                     </a>
-                  </article>
-
-                  <article class="card__article swiper-slide">
-                     <a href="#" class="card__link">
-                        <img src="assets/img/movie-4.png" alt="image" class="card__img">
-                        <div class="card__shadow"></div>
-   
-                        <div class="card__data">
-                           <h3 class="card__name">Inception</h3>
-                           <span class="card__category">Action</span>
-                        </div>
-   
-                        <i class="ri-heart-3-line card__like"></i>
-                     </a>
-                  </article>
-
-                  <article class="card__article swiper-slide">
-                     <a href="#" class="card__link">
-                        <img src="assets/img/movie-5.png" alt="image" class="card__img">
-                        <div class="card__shadow"></div>
-   
-                        <div class="card__data">
-                           <h3 class="card__name">The Dark Knight</h3>
-                           <span class="card__category">Science Fiction</span>
-                        </div>
-   
-                        <i class="ri-heart-3-line card__like"></i>
-                     </a>
-                  </article>
-                   
-                  <article class="card__article swiper-slide">
-                     <a href="#" class="card__link">
-                        <img src="assets/img/movie-6.png" alt="image" class="card__img">
-                        <div class="card__shadow"></div>
-   
-                        <div class="card__data">
-                           <h3 class="card__name">Avengers Age of Ultron</h3>
-                           <span class="card__category">Action</span>
-                        </div>
-   
-                        <i class="ri-heart-3-line card__like"></i>
-                     </a>
-                  </article>
-               </div>
-            </div>
-         </section>
-
-         <!--==================== NEW ====================-->
-         <section class="new">
-            <h3 class="card__title">New</h3>
-
-            <div class="new__swiper swiper">
-               <div class="swiper-wrapper">
-                  <article class="new__card card__article swiper-slide">
-                     <a href="#" class="card__link">
-                        <img src="assets/img/new-1.png" alt="image" class="card__img">
-                        <div class="card__shadow"></div>
-   
-                        <div class="new__data card__data">
-                           <h3 class="card__name">Jurassic World</h3>
-                           <span class="card__category">Science/Fiction</span>
-                        </div>
-                     </a>
-                  </article>
-
-                  <article class="new__card card__article swiper-slide">
-                     <a href="#" class="card__link">
-                        <img src="assets/img/new-2.png" alt="image" class="card__img">
-                        <div class="card__shadow"></div>
-   
-                        <div class="new__data card__data">
-                           <h3 class="card__name">Spider-Man No Way Home</h3>
-                           <span class="card__category">Science/Action</span>
-                        </div>
-                     </a>
-                  </article>
-
-                  <article class="new__card card__article swiper-slide">
-                     <a href="#" class="card__link">
-                        <img src="assets/img/new-3.png" alt="image" class="card__img">
-                        <div class="card__shadow"></div>
-   
-                        <div class="new__data card__data">
-                           <h3 class="card__name">Fantastic Beasts: Dumbledore's Secrets</h3>
-                           <span class="card__category">Adventure/Fantasy</span>
-                        </div>
-                     </a>
-                  </article>
-
-                  <article class="new__card card__article swiper-slide">
-                     <a href="#" class="card__link">
-                        <img src="assets/img/new-4.png" alt="image" class="card__img">
-                        <div class="card__shadow"></div>
-   
-                        <div class="new__data card__data">
-                           <h3 class="card__name">Toy Story</h3>
-                           <span class="card__category">Animation</span>
-                        </div>
-                     </a>
-                  </article>
-
-                  <article class="new__card card__article swiper-slide">
-                     <a href="#" class="card__link">
-                        <img src="assets/img/new-5.png" alt="image" class="card__img">
-                        <div class="card__shadow"></div>
-   
-                        <div class="new__data card__data">
-                           <h3 class="card__name">Sonic 2</h3>
-                           <span class="card__category">Action/Adventure</span>
-                        </div>
-                     </a>
-                  </article>
-                  
-                  <article class="new__card card__article swiper-slide">
-                     <a href="#" class="card__link">
-                        <img src="assets/img/new-6.png" alt="image" class="card__img">
-                        <div class="card__shadow"></div>
-   
-                        <div class="new__data card__data">
-                           <h3 class="card__name">X-Men</h3>
-                           <span class="card__category">Science/Action</span>
-                        </div>
-                     </a>
-                  </article>
-               </div>
-            </div>
-
-            <!-- Pagination -->
-            <div class="swiper-pagination"></div>
-         </section>
-      </main>
-
-      <!--=============== SWIPER JS ===============-->
-      <script src="assets/js/swiper-bundle.min.js"></script>
-
-      <!--=============== MAIN JS ===============-->
-      <script src="assets/js/main.js"></script>
-   </body>
+<section class="about" id="about"><div class="wrap two">
+  <div><h2 class="rise">Ninety red chairs</h2><p class="rise">The house is from 1938. The chairs are new, the squeak in row F is not.</p><p class="rise">We show six films at a time and we have seen all of them.</p></div>
+  <div class="pic2 rise"><img src="img/light.webp" alt="A poster with a lighthouse and a black cat" width="600" height="840" loading="lazy"></div>
+</div></section>
+<section class="info" id="find"><div class="wrap two">
+  <div class="pic2 rise"><img src="img/train.webp" alt="A poster with a train on a bridge in the mountains" width="600" height="840" loading="lazy"></div>
+  <div><h2 class="rise">Come ten minutes early</h2><p class="rise">Row D is the best one. The bar takes cards, the popcorn machine takes its time.</p><p class="rise"><a class="btn" href="#menu">Choose a film</a></p></div>
+</div></section>
+</main>
+<footer>
+<p class="word" aria-hidden="true" style="font-size:min(24vw,385px)"><span style="--i:0">P</span><span style="--i:1">e</span><span style="--i:2">l</span><span style="--i:3">i</span><span style="--i:4">x</span><span style="--i:5">s</span></p><div class="wrap foot"><p>Please take your popcorn with you.</p>
+  <p>This is a demo website. Prices and orders are examples.<br>Redesigned by <a href="https://github.com/Anjon771">Anjon</a></p>
+</div></footer>
+<dialog id="cart" aria-labelledby="ct"><h2 id="ct">Your tickets</h2><ul id="rows"></ul>
+  <p class="total"><span>Total</span><span id="sum"></span></p>
+  <div class="acts"><button class="btn" id="pay" type="button">Hold my seats</button><button id="shut" type="button">Close</button></div>
+  <p id="done" role="status"></p></dialog>
+<script src="data.js"></script>
+<script src="shop.js"></script>
+<script src="motion.js"></script>
+</body>
 </html>
